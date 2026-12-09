@@ -36,18 +36,18 @@ Regla de trabajo: una fase a la vez. Al cerrar cada fase se compila, se prueba, 
 - [x] `pom.xml`: webmvc, data-jpa, validation, security, oauth2-resource-server, mssql-jdbc, lombok, devtools, springdoc 3.1.1 y starters de test.
 - [x] `application.properties`: conexión a `InventechDB`, `ddl-auto=none`, `open-in-view=false`, `use_nationalized_character_data`, Swagger, CORS y JWT.
 - [x] La aplicación arranca y conecta (`contextLoads` en verde).
-- [ ] `exception/`: `GlobalExceptionHandler` (ProblemDetail para 400, 404, 409 y 500), `RecursoNoEncontradoException`, `ReglaNegocioException`.
-- [ ] `config/OpenApiConfig` con esquema `bearerAuth` (botón *Authorize* en Swagger).
-- [ ] Sacar la contraseña de `sa` de `application.properties` (variable de entorno `DB_PASSWORD`) antes de subir a GitHub.
+- [x] `exception/`: `GlobalExceptionHandler` (ProblemDetail para 400, 404, 409 y 500), `RecursoNoEncontradoException`, `ReglaNegocioException`.
+- [x] `config/OpenApiConfig` con esquema `bearerAuth` (botón *Authorize* en Swagger).
+- [x] Contraseña de `sa` y clave JWT fuera de `application.properties`: van en `secretos.properties` (ignorado por Git; plantilla `secretos.properties.example`).
 
 ## Fase 2 — Seguridad, usuarios y auditoría (09/12 – 10/12) · login + BCrypt
-- [ ] Entidades `Rol`, `Usuario`, `Auditoria` y sus repositorios.
-- [ ] `security/`: `SecurityConfig` (stateless, CORS, rutas públicas, `@EnableMethodSecurity`), `JwtService` (HS256 con `JwtEncoder`),
+- [x] Entidades `Rol`, `Usuario`, `Auditoria` y sus repositorios.
+- [x] `security/`: `SecurityConfig` (stateless, CORS, rutas públicas, `@EnableMethodSecurity`), `JwtService` (HS256 con `JwtEncoder`),
       `JwtDecoder` con el claim `rol` → `ROLE_*`, `UsuarioDetailsService`, respuestas 401/403 en ProblemDetail.
-- [ ] `AuthController`: `POST /api/auth/login` y `GET /api/auth/perfil`; `AuditoriaService` registra `LOGIN_EXITOSO` / `LOGIN_FALLIDO`.
-- [ ] `UsuarioController` (CRUD; DELETE = desactivar), `RolController` (GET), `AuditoriaController` (GET paginado).
-- [ ] Probado en Swagger con los 4 usuarios demo (contraseña `Inventech2026*`): admin, gerente, almacen y auditor `@inventech.pe`.
-- [ ] Pruebas: `UsuarioRepositoryTest` (insertar, actualizar, eliminar, listar) y prueba del login (200 / 401).
+- [x] `AuthController`: `POST /api/auth/login` y `GET /api/auth/perfil`; `AuditoriaService` registra `LOGIN_EXITOSO` / `LOGIN_FALLIDO`.
+- [x] `UsuarioController` (CRUD; DELETE = desactivar), `RolController` (GET), `AuditoriaController` (GET paginado).
+- [x] Probado en Swagger con los 4 usuarios demo (contraseña `Inventech2026*`): admin, gerente, almacen y auditor `@inventech.pe`.
+- [x] Pruebas: `UsuarioRepositoryTest` (insertar, actualizar, eliminar, listar) y `AuthControllerTest` (200 / 400 / 401 / 403): 12 pruebas en verde.
 
 ## Fase 3 — Catálogo (10/12 – 11/12) · CRUD + pruebas
 - [ ] Entidades `Categoria`, `Subcategoria` (plantilla con `@ManyToMany`), `Marca`, `Caracteristica`, `Producto`, `ProductoCaracteristica`.
@@ -103,7 +103,7 @@ Regla de trabajo: una fase a la vez. Al cerrar cada fase se compila, se prueba, 
 
 ## Ramas sugeridas (si usan Git)
 
-`main` (entregas) ← `develop` (integración) ← una rama por fase:
+`master` (entregas) ← `develop` (integración) ← una rama por fase:
 `feature/fase-1-backend-base`, `feature/fase-2-seguridad`, `feature/fase-3-catalogo`, `feature/fase-4-compras`,
 `feature/fase-5-operaciones`, `feature/fase-6-frontend-base`, `feature/fase-7-frontend-catalogo`,
 `feature/fase-8-frontend-operaciones`, `docs/fase-9-cierre`.

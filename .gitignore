@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Datos sensibles (contraseña de la BD, clave JWT) ###
+src/main/resources/secretos.properties
