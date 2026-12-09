@@ -72,29 +72,30 @@ Regla de trabajo: una fase a la vez. Al cerrar cada fase se compila, se prueba, 
 - [x] Backend completo: 44 pruebas en verde (`OperacionesServiceTest` recorre compra → salida → devolución → traslado → ajuste y verifica que el kardex cuadre con el stock).
 
 ## Fase 6 — Frontend base (13/12 – 14/12) · `inventech-frontend`
-- [ ] Bootstrap 5.3.3 por CDN en `index.html`; `api.config.ts` con `http://localhost:8080/api`.
-- [ ] `app.config.ts` con `provideHttpClient(withFetch(), withInterceptors([authInterceptor]))`.
-- [ ] `models/auth.ts`, `services/auth-api.ts` (`AuthApi`), `security/auth-interceptor.ts`, `security/rol-guard.ts`.
-- [ ] Página `Login` y layout con navbar por rol, nombre del usuario y *Cerrar sesión*.
-- [ ] Probado: login de los 4 usuarios, menú distinto por rol, un 401 redirige al login.
+- [x] Bootstrap 5.3.3 por CDN en `index.html`; `api.config.ts` con `http://localhost:8080/api`.
+- [x] `app.config.ts` con `provideHttpClient(withFetch(), withInterceptors([authInterceptor]))`.
+- [x] `models/auth.ts`, `services/auth-api.ts` (`AuthApi`), `security/auth-interceptor.ts`, `security/rol-guard.ts`.
+- [x] Página `Login` y layout con navbar por rol, nombre del usuario y *Cerrar sesión*.
+- [ ] Probado contra el backend real: login de los 4 usuarios, menú distinto por rol, un 401 redirige al login.
 
 ## Fase 7 — Frontend: administración y catálogo (14/12 – 15/12)
-- [ ] Usuarios (lista, formulario, desactivar) y auditoría.
-- [ ] Categorías y subcategorías, marcas, características.
-- [ ] Productos: lista paginada con búsqueda (`debounceTime`), formulario con ficha técnica dinámica y detalle.
-- [ ] Almacenes y proveedores (CRUD completo).
-- [ ] Cada servicio `XxxApi` consume GET, POST, PUT y DELETE de su recurso.
+- [x] Usuarios (lista, formulario, desactivar) y auditoría.
+- [x] Categorías y subcategorías, marcas, características.
+- [x] Productos: lista paginada con búsqueda (`debounceTime`), formulario con ficha técnica dinámica y detalle.
+- [x] Almacenes y proveedores (CRUD completo).
+- [x] Cada servicio `XxxApi` consume GET, POST, PUT y DELETE de su recurso.
 
 ## Fase 8 — Frontend: operaciones y consultas (15/12 – 16/12)
-- [ ] `CompraForm` con `FormArray` y captura de series; lista, detalle y anulación.
-- [ ] Salidas (selección de unidades por serie), devoluciones, traslados y ajustes.
-- [ ] Stock por almacén, alertas, kardex con filtros y dashboard.
-- [ ] `ng build` sin errores; recorrido completo desde el navegador con cada rol.
+- [x] `CompraForm` con líneas de productos y captura de series; lista, detalle y anulación.
+- [x] Salidas (selección de unidades por serie), devoluciones, traslados y ajustes.
+- [x] Stock por almacén, alertas, kardex con filtros y dashboard.
+- [x] `ng build` sin errores y rutas con carga diferida (`loadComponent`).
+- [ ] Recorrido completo desde el navegador con cada rol contra el backend real.
 
 ## Fase 9 — Cierre (16/12 – 17/12)
-- [ ] Colección de Postman (`docs/Inventech.postman_collection.json`).
-- [ ] `README.md` de cada proyecto como guía de instalación (requisitos, scripts SQL, configuración, arranque, usuarios demo).
-- [ ] Revisión contra la rúbrica: criterio → evidencia (clase, endpoint o pantalla).
+- [x] Colección de Postman (`docs/Inventech.postman_collection.json`).
+- [x] `README.md` de cada proyecto como guía de instalación (requisitos, scripts SQL, configuración, arranque, usuarios demo).
+- [x] Revisión contra la rúbrica: criterio → evidencia (`docs/RUBRICA.md`, con guion de la demostración).
 - [ ] Capturas para el manual de usuario y guion del video de 3 a 5 minutos.
 - [ ] Informe final actualizado, presentación y video listos.
 
