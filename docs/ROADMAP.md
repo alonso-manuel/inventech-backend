@@ -65,11 +65,11 @@ Regla de trabajo: una fase a la vez. Al cerrar cada fase se compila, se prueba, 
 - [x] `Proveedor.ruc` y `Compra.moneda` (columnas `CHAR`) mapeadas con `@JdbcTypeCode(SqlTypes.VARCHAR)`. 37 pruebas en verde.
 
 ## Fase 5 — Salidas, devoluciones, traslados, ajustes, kardex y dashboard (12/12 – 13/12)
-- [ ] Entidades `Salida`, `DetalleSalida`, `Devolucion`, `Traslado`, `DetalleTraslado`.
-- [ ] Servicios transaccionales con movimientos y 409 ante stock insuficiente o conflicto de versión.
-- [ ] `GET /api/kardex` con filtros y `GET /api/dashboard`.
-- [ ] Recorrido en Swagger: compra → salida → devolución → traslado → ajuste → el kardex cuadra con el stock.
-- [ ] Backend completo: `./mvnw test` en verde.
+- [x] Entidades `Salida`, `DetalleSalida`, `Devolucion`, `Traslado`, `DetalleTraslado`.
+- [x] Servicios transaccionales con movimientos y 409 ante stock insuficiente o conflicto de versión.
+- [x] `GET /api/kardex` con filtros y `GET /api/dashboard`.
+- [x] Recorrido en Swagger: compra → salida → devolución → traslado → ajuste → el kardex cuadra con el stock.
+- [x] Backend completo: 44 pruebas en verde (`OperacionesServiceTest` recorre compra → salida → devolución → traslado → ajuste y verifica que el kardex cuadre con el stock).
 
 ## Fase 6 — Frontend base (13/12 – 14/12) · `inventech-frontend`
 - [ ] Bootstrap 5.3.3 por CDN en `index.html`; `api.config.ts` con `http://localhost:8080/api`.
