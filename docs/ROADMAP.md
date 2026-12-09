@@ -50,18 +50,19 @@ Regla de trabajo: una fase a la vez. Al cerrar cada fase se compila, se prueba, 
 - [x] Pruebas: `UsuarioRepositoryTest` (insertar, actualizar, eliminar, listar) y `AuthControllerTest` (200 / 400 / 401 / 403): 12 pruebas en verde.
 
 ## Fase 3 — Catálogo (10/12 – 11/12) · CRUD + pruebas
-- [ ] Entidades `Categoria`, `Subcategoria` (plantilla con `@ManyToMany`), `Marca`, `Caracteristica`, `Producto`, `ProductoCaracteristica`.
-- [ ] CRUD completos (DTO record, mapper, service, controller) de categorías, subcategorías, marcas, características y productos.
-- [ ] `GET /api/productos` paginado con filtros y búsqueda; detalle con ficha técnica y stock por almacén.
-- [ ] Unicidad y "en uso" → 409 con mensajes claros.
-- [ ] Pruebas `@DataJpaTest`: `ProductoRepositoryTest`, `MarcaRepositoryTest`, `CategoriaRepositoryTest`.
+- [x] Entidades `Categoria`, `Subcategoria` (plantilla con `@ManyToMany`), `Marca`, `Caracteristica`, `Producto`, `ProductoCaracteristica`.
+- [x] CRUD completos (DTO record, mapper, service, controller) de categorías, subcategorías, marcas, características y productos.
+- [x] `GET /api/productos` paginado con filtros y búsqueda; detalle con ficha técnica (el stock por almacén se consulta en `GET /api/inventario?idProducto=`).
+- [x] Unicidad y "en uso" → 409 con mensajes claros.
+- [x] Pruebas `@DataJpaTest`: `ProductoRepositoryTest`, `MarcaRepositoryTest`, `CategoriaRepositoryTest`.
 
 ## Fase 4 — Almacenes, proveedores, inventario y compras (11/12 – 12/12)
-- [ ] Entidades `Almacen`, `Inventario` (`@Version`), `Proveedor`, `TipoComprobante`, `Compra`, `DetalleCompra`, `UnidadSerie`, `Movimiento` (`@Immutable`).
-- [ ] CRUD de almacenes y proveedores + pruebas `ProveedorRepositoryTest` y `AlmacenRepositoryTest`.
-- [ ] `GET /api/inventario`, `/api/inventario/alertas`, `/api/unidades`.
-- [ ] `CompraService.registrar` y `anular`, cada uno en un solo `@Transactional` (series, stock y movimiento `ENTRADA_COMPRA`).
-- [ ] Prueba: una compra con serie repetida revierte todo (rollback).
+- [x] Entidades `Almacen`, `Inventario` (`@Version`), `Proveedor`, `TipoComprobante`, `Compra`, `DetalleCompra`, `UnidadSerie`, `Movimiento` (`@Immutable`).
+- [x] CRUD de almacenes y proveedores + pruebas `ProveedorRepositoryTest` y `AlmacenRepositoryTest`.
+- [x] `GET /api/inventario`, `/api/inventario/alertas`, `/api/unidades`.
+- [x] `CompraService.registrar` y `anular`, cada uno en un solo `@Transactional` (series, stock y movimiento `ENTRADA_COMPRA`).
+- [x] Prueba: una compra con serie repetida revierte todo (rollback).
+- [x] `Proveedor.ruc` y `Compra.moneda` (columnas `CHAR`) mapeadas con `@JdbcTypeCode(SqlTypes.VARCHAR)`. 37 pruebas en verde.
 
 ## Fase 5 — Salidas, devoluciones, traslados, ajustes, kardex y dashboard (12/12 – 13/12)
 - [ ] Entidades `Salida`, `DetalleSalida`, `Devolucion`, `Traslado`, `DetalleTraslado`.
