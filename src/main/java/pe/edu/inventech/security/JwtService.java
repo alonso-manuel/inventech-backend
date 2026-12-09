@@ -13,6 +13,7 @@ import java.time.temporal.ChronoUnit;
  * Genera el token JWT que se entrega al iniciar sesión.
  * El token va firmado con HS256 y la clave secreta de application.properties (app.jwt.secret).
  * Contenido (claims): sub = correo, rol = ADMIN/GERENTE/..., idUsuario y nombre.
+ * No toquen esta parte compas.
  */
 @Service
 public class JwtService {
